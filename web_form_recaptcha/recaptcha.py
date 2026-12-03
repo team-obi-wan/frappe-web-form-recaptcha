@@ -29,7 +29,10 @@ def verify_web_form(doc, method=None):
         return
     token = frappe.parse_json(frappe.form_dict.get("data") or "{}").get(TOKEN_FIELD)
     if not token:
-        _refuse("Conferma di non essere un robot e invia di nuovo il modulo.")
+        _refuse(
+            "Spunta la casella «Non sono un robot» e invia di nuovo il modulo. "
+            "Se la casella non c'è, aspetta qualche secondo o leggi l'avviso sopra il pulsante di invio."
+        )
     result = _ask_google(token)
     if result is None:
         _refuse("Non riusciamo a completare la verifica anti-spam in questo momento. Riprova tra qualche minuto.")

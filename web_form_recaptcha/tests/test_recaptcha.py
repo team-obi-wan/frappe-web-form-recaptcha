@@ -70,7 +70,7 @@ class TestRecaptcha(IntegrationTestCase):
 
     def test_missing_token(self):
         with google(success=True, hostname=self.host) as post:
-            self.assert_refused("non essere un robot", token=None)
+            self.assert_refused("Non sono un robot", token=None)
         post.assert_not_called()
 
     def test_invalid_or_reused_token_and_wrong_hostname(self):
